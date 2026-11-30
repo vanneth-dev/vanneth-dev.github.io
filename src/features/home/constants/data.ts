@@ -158,7 +158,7 @@ export const TOP_LINKS = [
 export const SOCIAL_LINKS = [
   {
     icon: Linkedin,
-    href: "https://www.linkedin.com/in/vanneth-tak-bb8179225/",
+    href: "https://www.linkedin.com/in/vannethtak/",
     label: same("LinkedIn"),
     className:
       "hover:text-blue-600 hover:bg-gradient-to-br hover:from-blue-600/30",

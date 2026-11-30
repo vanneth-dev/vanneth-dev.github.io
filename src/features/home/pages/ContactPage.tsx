@@ -24,7 +24,7 @@ function ContactPage() {
   const emailLink = "vanneth.dev@gmail.com";
   const linkedinLink =
     SOCIAL_LINKS.find((link) => link.label === "LinkedIn")?.href ||
-    "https://www.linkedin.com/in/vanneth-tak-bb8179225/";
+    "https://www.linkedin.com/in/vannethtak/";
 
   useEffect(() => {
     AOS.init({
@@ -70,9 +70,9 @@ function ContactPage() {
           <div
             className="absolute inset-0 opacity-20 transition-all duration-1000 hidden lg:block"
             style={{
-              background: `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px, 
-              rgba(139, 92, 246, 0.3), 
-              rgba(236, 72, 153, 0.2), 
+              background: `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px,
+              rgba(139, 92, 246, 0.3),
+              rgba(236, 72, 153, 0.2),
               transparent 40%)`,
             }}
           />
