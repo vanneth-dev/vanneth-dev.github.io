@@ -29,40 +29,58 @@ type CursorDesign = { shape: string; x: number; y: number };
 
 const designs: Record<Exclude<CursorVariant, "none">, CursorDesign> = {
   ring: {
-    shape: '<circle cx="16" cy="16" r="9"/><circle cx="16" cy="16" r="2" fill="#edf2f8" stroke="none"/>',
-    x: 16, y: 16,
+    shape:
+      '<circle cx="16" cy="16" r="9"/><circle cx="16" cy="16" r="2" fill="#edf2f8" stroke="none"/>',
+    x: 16,
+    y: 16,
   },
   spark: {
-    shape: '<path d="m16 3 3.5 9.5L29 16l-9.5 3.5L16 29l-3.5-9.5L3 16l9.5-3.5Z"/><circle cx="16" cy="16" r="2" fill="#edf2f8" stroke="none"/>',
-    x: 16, y: 16,
+    shape:
+      '<path d="m16 3 3.5 9.5L29 16l-9.5 3.5L16 29l-3.5-9.5L3 16l9.5-3.5Z"/><circle cx="16" cy="16" r="2" fill="#edf2f8" stroke="none"/>',
+    x: 16,
+    y: 16,
   },
   crosshair: {
-    shape: '<circle cx="16" cy="16" r="7"/><path d="M16 2v8m0 12v8M2 16h8m12 0h8"/><circle cx="16" cy="16" r="1" fill="#edf2f8" stroke="none"/>',
-    x: 16, y: 16,
+    shape:
+      '<circle cx="16" cy="16" r="7"/><path d="M16 2v8m0 12v8M2 16h8m12 0h8"/><circle cx="16" cy="16" r="1" fill="#edf2f8" stroke="none"/>',
+    x: 16,
+    y: 16,
   },
   dot: {
-    shape: '<circle cx="16" cy="16" r="5"/><circle cx="16" cy="16" r="11" stroke-opacity=".35"/>',
-    x: 16, y: 16,
+    shape:
+      '<circle cx="16" cy="16" r="5"/><circle cx="16" cy="16" r="11" stroke-opacity=".35"/>',
+    x: 16,
+    y: 16,
   },
   diamond: {
-    shape: '<path d="M16 4 28 16 16 28 4 16Z"/><circle cx="16" cy="16" r="2" fill="#edf2f8" stroke="none"/>',
-    x: 16, y: 16,
+    shape:
+      '<path d="M16 4 28 16 16 28 4 16Z"/><circle cx="16" cy="16" r="2" fill="#edf2f8" stroke="none"/>',
+    x: 16,
+    y: 16,
   },
   square: {
-    shape: '<rect x="8" y="8" width="16" height="16" rx="2.5"/><circle cx="16" cy="16" r="2" fill="#edf2f8" stroke="none"/>',
-    x: 16, y: 16,
+    shape:
+      '<rect x="8" y="8" width="16" height="16" rx="2.5"/><circle cx="16" cy="16" r="2" fill="#edf2f8" stroke="none"/>',
+    x: 16,
+    y: 16,
   },
   triangle: {
-    shape: '<path d="M16 5 28 26H4Z"/><circle cx="16" cy="19" r="2" fill="#edf2f8" stroke="none"/>',
-    x: 16, y: 16,
+    shape:
+      '<path d="M16 5 28 26H4Z"/><circle cx="16" cy="19" r="2" fill="#edf2f8" stroke="none"/>',
+    x: 16,
+    y: 16,
   },
   arrow: {
-    shape: '<path d="M5 3 5 24 10.5 18.5 14.5 26 17.5 24.5 13.5 17.5 21 17.5Z"/>',
-    x: 5, y: 3,
+    shape:
+      '<path d="M5 3 5 24 10.5 18.5 14.5 26 17.5 24.5 13.5 17.5 21 17.5Z"/>',
+    x: 5,
+    y: 3,
   },
   hexagon: {
-    shape: '<path d="M16 3 27 9.5V22.5L16 29 5 22.5V9.5Z"/><circle cx="16" cy="16" r="2" fill="#edf2f8" stroke="none"/>',
-    x: 16, y: 16,
+    shape:
+      '<path d="M16 3 27 9.5V22.5L16 29 5 22.5V9.5Z"/><circle cx="16" cy="16" r="2" fill="#edf2f8" stroke="none"/>',
+    x: 16,
+    y: 16,
   },
 };
 
@@ -79,7 +97,11 @@ function cursorImage(design: CursorDesign, interactive: boolean, size: number) {
  * `size` is the rendered cursor size in px. The default (22) matches a
  * typical desktop mouse cursor; raise it for a larger custom cursor.
  */
-export default function CursorIcon({ variant = "ring", animation = "none", size = 22 }: {
+export default function CursorIcon({
+  variant = "ring",
+  animation = "none",
+  size = 22,
+}: {
   variant?: CursorVariant;
   animation?: CursorAnimation;
   size?: number;
@@ -93,7 +115,9 @@ export default function CursorIcon({ variant = "ring", animation = "none", size 
 
   useEffect(() => {
     if (!design || animation === "none") return;
-    const media = window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)");
+    const media = window.matchMedia(
+      "(pointer: fine) and (prefers-reduced-motion: no-preference)",
+    );
     let raf = 0;
     let x = 0;
     let y = 0;
@@ -113,14 +137,24 @@ export default function CursorIcon({ variant = "ring", animation = "none", size 
       raf = 0;
       const cursor = cursorRef.current;
       // Keep native text/disabled cursors and let modal dialogs use static cursors.
-      if (!cursor || !media.matches || !target ||
-        target.closest('input, textarea, [contenteditable], :disabled, [aria-disabled="true"], dialog')) {
+      if (
+        !cursor ||
+        !media.matches ||
+        !target ||
+        target.closest(
+          'input, textarea, [contenteditable], :disabled, [aria-disabled="true"], dialog',
+        )
+      ) {
         hide();
         return;
       }
       cursor.style.display = "block";
       cursor.style.transform = `translate3d(${x - hotspotX}px, ${y - hotspotY}px, 0)`;
-      cursor.dataset.interactive = String(!!target.closest('a[href], button, [role="button"], summary, .cursor-pointer'));
+      cursor.dataset.interactive = String(
+        !!target.closest(
+          'a[href], button, [role="button"], summary, .cursor-pointer',
+        ),
+      );
       document.body.setAttribute("data-animated-cursor", "true");
     };
     const move = (event: PointerEvent) => {
@@ -150,15 +184,30 @@ export default function CursorIcon({ variant = "ring", animation = "none", size 
 
   if (!design) return null;
 
-  return <>
-    {animation !== "none" && <div ref={cursorRef} className="animated-cursor" aria-hidden="true">
-      <svg width={size} height={size} viewBox="0 0 32 32" style={{ transformOrigin: `${design.x}px ${design.y}px` }}
-        className={`cursor-motion-${animation}`}>
-        <g fill="#121417" fillOpacity=".85" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round"
-          dangerouslySetInnerHTML={{ __html: design.shape }} />
-      </svg>
-    </div>}
-    <style>{`
+  return (
+    <>
+      {animation !== "none" && (
+        <div ref={cursorRef} className="animated-cursor" aria-hidden="true">
+          <svg
+            width={size}
+            height={size}
+            viewBox="0 0 32 32"
+            style={{ transformOrigin: `${design.x}px ${design.y}px` }}
+            className={`cursor-motion-${animation}`}
+          >
+            <g
+              fill="#121417"
+              fillOpacity=".85"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinejoin="round"
+              strokeLinecap="round"
+              dangerouslySetInnerHTML={{ __html: design.shape }}
+            />
+          </svg>
+        </div>
+      )}
+      <style>{`
 .animated-cursor { display: none; position: fixed; top: 0; left: 0; width: ${size}px; height: ${size}px; pointer-events: none; z-index: 9999; color: #60a5fa; will-change: transform; }
 .animated-cursor[data-interactive="true"] { color: #bfdbfe; }
 .animated-cursor[data-interactive="true"] g { stroke-width: 2.5; }
@@ -214,5 +263,6 @@ export default function CursorIcon({ variant = "ring", animation = "none", size 
   }
 }
 `}</style>
-  </>;
+    </>
+  );
 }

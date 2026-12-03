@@ -51,7 +51,9 @@ function CertPhoto({
       <div
         className={cn(
           "relative overflow-hidden rounded-lg border border-amber/30 bg-panel text-center",
-          big ? "p-6 sm:p-10 md:p-12" : "flex aspect-[4/3] flex-col items-center justify-center p-6",
+          big
+            ? "p-6 sm:p-10 md:p-12"
+            : "flex aspect-[4/3] flex-col items-center justify-center p-6",
         )}
       >
         <Seal className="absolute -top-6 -right-6 size-36 text-amber/[0.08]" />

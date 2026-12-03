@@ -94,8 +94,15 @@ body {
   pointer-events: none;
 }
 
-
-:where(a[href], button, input, textarea, select, summary, [tabindex]):focus-visible {
+:where(
+  a[href],
+  button,
+  input,
+  textarea,
+  select,
+  summary,
+  [tabindex]
+):focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 4px;
 }
@@ -311,7 +318,8 @@ section[id] {
 
 @media (max-width: 767px) {
   /* Let long labels and URLs shrink inside grid and flex children. */
-  main .grid > *, main .reveal {
+  main .grid > *,
+  main .reveal {
     min-width: 0;
   }
 
@@ -335,4 +343,3 @@ section[id] {
     font-size: min(6rem, 11.5cqw);
   }
 }
-

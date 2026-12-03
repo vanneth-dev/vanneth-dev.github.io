@@ -84,7 +84,8 @@ function TimelineItem({ item, index }: { item: ResumeItem; index: number }) {
 }
 
 export default function Experience() {
-  const { aboutSummary, education, experience, profile } = usePortfolioContent();
+  const { aboutSummary, education, experience, profile } =
+    usePortfolioContent();
 
   return (
     <section

@@ -36,7 +36,8 @@ export async function recordPageVisit(): Promise<void> {
     const key = `portfolio-page-visit:${sessionId}:${path}`;
     const eventId = storedId(session, key);
     const sentKey = `${key}:sent`;
-    if (session.getItem(sentKey) === eventId || pendingEvents.has(eventId)) return;
+    if (session.getItem(sentKey) === eventId || pendingEvents.has(eventId))
+      return;
 
     pendingEvents.add(eventId);
     try {

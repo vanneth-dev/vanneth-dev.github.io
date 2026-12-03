@@ -10,7 +10,11 @@ const redirect = new URLSearchParams(window.location.search).get("redirect");
 if (redirect?.startsWith("/") && !redirect.startsWith("//")) {
   const destination = new URL(redirect, window.location.origin);
   if (destination.origin === window.location.origin) {
-    window.history.replaceState(null, "", destination.pathname + destination.search + destination.hash);
+    window.history.replaceState(
+      null,
+      "",
+      destination.pathname + destination.search + destination.hash,
+    );
   }
 }
 
@@ -23,5 +27,5 @@ createRoot(document.getElementById("root")!).render(
         <App />
       </BrowserRouter>
     </QueryClientProvider>
-  </StrictMode>
+  </StrictMode>,
 );

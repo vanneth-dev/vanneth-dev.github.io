@@ -1,4 +1,9 @@
-import { createContext, createElement, useContext, type ReactNode } from "react";
+import {
+  createContext,
+  createElement,
+  useContext,
+  type ReactNode,
+} from "react";
 import { useQuery } from "@tanstack/react-query";
 import { apiUrl } from "@/shared/lib/api";
 import type { IconName } from "@/shared/ui/Icon";
@@ -363,7 +368,10 @@ export const education: ResumeItem[] = [
     orgHref: "https://www.aditi.com.kh/en",
     orgLabel: "website",
     blocks: [
-      { heading: "Technology Focus", items: ["Swift Programming Language", "iOS App Development"] },
+      {
+        heading: "Technology Focus",
+        items: ["Swift Programming Language", "iOS App Development"],
+      },
       { heading: "Provided by", items: ["ADITI Academy"] },
       {
         heading: "Sponsored by",
@@ -388,9 +396,17 @@ export const education: ResumeItem[] = [
     blocks: [
       {
         heading: "Skills Covered",
-        items: ["Full-Stack Web Development", "PHP", "Laravel Framework", "Database Management"],
+        items: [
+          "Full-Stack Web Development",
+          "PHP",
+          "Laravel Framework",
+          "Database Management",
+        ],
       },
-      { heading: "Emphasis On", items: ["Soft Skills", "Hands-on Technical Skills"] },
+      {
+        heading: "Emphasis On",
+        items: ["Soft Skills", "Hands-on Technical Skills"],
+      },
     ],
   },
   {
@@ -423,7 +439,9 @@ export const portfolioContent: PortfolioContent = {
 };
 
 const PORTFOLIO_SOURCE = import.meta.env.VITE_PORTFOLIO_SOURCE ?? "api";
-const configuredCacheMinutes = Number(import.meta.env.VITE_PORTFOLIO_CACHE_MINUTES ?? "1");
+const configuredCacheMinutes = Number(
+  import.meta.env.VITE_PORTFOLIO_CACHE_MINUTES ?? "1",
+);
 const PORTFOLIO_CACHE_TIME_MS =
   Number.isFinite(configuredCacheMinutes) && configuredCacheMinutes > 0
     ? configuredCacheMinutes * 60_000
@@ -475,9 +493,14 @@ export async function fetchPortfolioContent(
   };
 }
 
-const PortfolioContentContext = createContext<PortfolioContent>(portfolioContent);
+const PortfolioContentContext =
+  createContext<PortfolioContent>(portfolioContent);
 
-export function PortfolioContentProvider({ children }: { children: ReactNode }) {
+export function PortfolioContentProvider({
+  children,
+}: {
+  children: ReactNode;
+}) {
   const { data = portfolioContent } = useQuery({
     queryKey: ["portfolio-content"],
     queryFn: ({ signal }) => fetchPortfolioContent(signal),

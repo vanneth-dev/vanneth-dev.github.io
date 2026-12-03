@@ -419,11 +419,7 @@ export default function Projects() {
         aria-hidden
       />
       <div className="relative mx-auto max-w-6xl px-5">
-        <SectionHead
-          index="04"
-          title="Portfolio"
-          sub="My works"
-        />
+        <SectionHead index="04" title="Portfolio" sub="My works" />
 
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((p, i) => (
@@ -480,11 +476,7 @@ export default function Projects() {
             >
               <Icon name="close" className="size-4" />
             </button>
-            <ProjectPhoto
-              key={selected.id}
-              project={selected}
-              big
-            />
+            <ProjectPhoto key={selected.id} project={selected} big />
             <div className="mt-6 flex flex-wrap items-baseline justify-between gap-2">
               <h3 className="font-display text-2xl font-bold text-paper md:text-3xl">
                 {selected.title}

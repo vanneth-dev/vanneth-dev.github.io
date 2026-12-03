@@ -53,7 +53,10 @@ export default function Login() {
 
   return (
     <main className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden bg-ink px-5 py-12 font-body text-paper">
-      <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden />
+      <div
+        className="bg-grid pointer-events-none absolute inset-0"
+        aria-hidden
+      />
       <div
         className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[720px] -translate-x-1/2 rounded-full opacity-[0.14] blur-3xl"
         style={{
@@ -230,7 +233,10 @@ export default function Login() {
               {status === "submitting" ? "Signing in…" : "Sign In"}
               <Icon
                 name="lock"
-                className={cn("size-4", status === "submitting" && "animate-pulse")}
+                className={cn(
+                  "size-4",
+                  status === "submitting" && "animate-pulse",
+                )}
               />
             </button>
           </form>

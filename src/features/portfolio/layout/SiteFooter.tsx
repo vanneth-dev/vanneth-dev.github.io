@@ -31,10 +31,16 @@ export default function SiteFooter() {
           className="group inline-flex items-center gap-2 font-mono text-sm text-mist transition-colors hover:text-accent"
         >
           Crafted by Vanneth Tak
-          <Icon name="arrow" className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+          <Icon
+            name="arrow"
+            className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+          />
         </a>
 
-        <Link to="/login" className="rounded-md border border-line px-4 py-3 font-mono text-sm text-mist transition-colors hover:border-accent hover:text-accent">
+        <Link
+          to="/login"
+          className="rounded-md border border-line px-4 py-3 font-mono text-sm text-mist transition-colors hover:border-accent hover:text-accent"
+        >
           Sign in
         </Link>
 
@@ -42,11 +48,16 @@ export default function SiteFooter() {
           {supported && (
             <button
               onClick={toggle}
-              aria-label={isFullscreen ? "Exit full screen" : "Enter full screen"}
+              aria-label={
+                isFullscreen ? "Exit full screen" : "Enter full screen"
+              }
               aria-pressed={isFullscreen}
               className="grid size-11 place-items-center rounded-md border border-line text-mist transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:text-accent"
             >
-              <Icon name={isFullscreen ? "compress" : "expand"} className="size-4" />
+              <Icon
+                name={isFullscreen ? "compress" : "expand"}
+                className="size-4"
+              />
             </button>
           )}
 

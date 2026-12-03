@@ -93,7 +93,10 @@ export default function Profile() {
     ],
     [
       "Phone",
-      <a href={profile.phoneHref} className="text-accent transition-colors hover:text-paper">
+      <a
+        href={profile.phoneHref}
+        className="text-accent transition-colors hover:text-paper"
+      >
         {profile.phone}
       </a>,
     ],
@@ -107,7 +110,10 @@ export default function Profile() {
     ["Degree", profile.degree],
     [
       "Email",
-      <a href={`mailto:${profile.email}`} className="text-accent transition-colors hover:text-paper">
+      <a
+        href={`mailto:${profile.email}`}
+        className="text-accent transition-colors hover:text-paper"
+      >
         {profile.email}
       </a>,
     ],
@@ -163,8 +169,11 @@ export default function Profile() {
               Full-Stack <span className="text-accent">Developer</span>
             </h3>
             <p className="mt-6 leading-loose text-mist">
-              I am <strong className="font-semibold text-paper">{profile.name}</strong>,
-              a dedicated Full-Stack Developer specializing in scalable web
+              I am{" "}
+              <strong className="font-semibold text-paper">
+                {profile.name}
+              </strong>
+              , a dedicated Full-Stack Developer specializing in scalable web
               applications, RESTful APIs, and robust backend systems.{" "}
               <span className="font-mono text-base font-semibold text-accent md:text-lg">
                 I have experience with Laravel, Node.js, TypeScript, React.js,
@@ -190,7 +199,9 @@ export default function Profile() {
                   <span className="shrink-0 font-semibold text-paper">
                     {label}:
                   </span>
-                  <span className="min-w-0 break-words text-sm text-mist">{value}</span>
+                  <span className="min-w-0 break-words text-sm text-mist">
+                    {value}
+                  </span>
                 </div>
               ))}
             </div>

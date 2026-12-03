@@ -209,12 +209,18 @@ export default function NavigationHeader() {
             className="hero-heading hero-rise whitespace-nowrap font-display text-8xl leading-[0.92] font-extrabold tracking-tight text-paper lg:text-[7.2rem]"
             style={{ animationDelay: "0.12s" }}
           >
-            {profile.name.trim().split(/\s+/).map((part, index, parts) => (
-              <span key={`${part}-${index}`} className={index > 0 ? "outline-type" : undefined}>
-                {part.toUpperCase()}
-                {index < parts.length - 1 && <br />}
-              </span>
-            ))}
+            {profile.name
+              .trim()
+              .split(/\s+/)
+              .map((part, index, parts) => (
+                <span
+                  key={`${part}-${index}`}
+                  className={index > 0 ? "outline-type" : undefined}
+                >
+                  {part.toUpperCase()}
+                  {index < parts.length - 1 && <br />}
+                </span>
+              ))}
           </h1>
 
           <div

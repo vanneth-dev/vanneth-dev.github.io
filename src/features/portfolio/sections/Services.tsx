@@ -24,8 +24,13 @@ export default function Services() {
                 <h4 className="mt-6 font-display text-lg font-bold text-paper transition-colors group-hover:text-accent">
                   {s.title}
                 </h4>
-                <p className="mt-3 text-sm leading-relaxed text-mist">{s.body}</p>
-                <div className="mt-6 h-px w-full bg-line transition-colors duration-300 group-hover:bg-accent/40" aria-hidden />
+                <p className="mt-3 text-sm leading-relaxed text-mist">
+                  {s.body}
+                </p>
+                <div
+                  className="mt-6 h-px w-full bg-line transition-colors duration-300 group-hover:bg-accent/40"
+                  aria-hidden
+                />
               </div>
             </Reveal>
           ))}

@@ -11,7 +11,10 @@ export function useScrollSpy(ids: string[]) {
         const el = document.getElementById(id);
         if (el && el.offsetTop <= mid) current = id;
       }
-      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 80) {
+      if (
+        window.innerHeight + window.scrollY >=
+        document.body.scrollHeight - 80
+      ) {
         current = ids[ids.length - 1];
       }
       setActive(current);

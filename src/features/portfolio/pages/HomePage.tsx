@@ -3,7 +3,10 @@ import Certificates from "../sections/Certificates";
 import ContactForm from "../sections/ContactForm";
 import CursorBackground from "../effects/CursorBackground";
 import CursorEffect, { type CursorEffectStyle } from "../effects/CursorEffect";
-import CursorIcon, { type CursorVariant, type CursorAnimation } from "../effects/CursorIcon";
+import CursorIcon, {
+  type CursorVariant,
+  type CursorAnimation,
+} from "../effects/CursorIcon";
 import Experience from "../sections/Experience";
 import NavigationHeader from "../layout/NavigationHeader";
 import Profile from "../sections/Profile";
@@ -42,7 +45,11 @@ function HomePageContent() {
     <div className="relative min-h-screen overflow-x-clip bg-ink font-body text-paper">
       <div className="noise-layer" aria-hidden />
       <CursorEffect effect={cursorEffect} />
-      <CursorIcon variant={cursorVariant} animation={cursorAnimation} size={cursorSize} />
+      <CursorIcon
+        variant={cursorVariant}
+        animation={cursorAnimation}
+        size={cursorSize}
+      />
       <CursorBackground />
       <div
         className="fixed top-0 left-0 z-[90] h-0.5 bg-accent"
