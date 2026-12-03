@@ -1,22 +1,31 @@
-import tailwindcss from "@tailwindcss/vite";
-import react from "@vitejs/plugin-react";
 import path from "path";
-import { defineConfig } from "vite";
-import saveOgImagePlugin from "./config/vite/save-og-image";
+import { fileURLToPath } from "url";
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react-swc";
+import { defineConfig, loadEnv } from "vite";
+import { viteSingleFile } from "vite-plugin-singlefile";
 
-export default defineConfig({
-  plugins: [react(), tailwindcss(), saveOgImagePlugin()],
-  base: "./",
-  resolve: {
-    alias: {
-      src: path.resolve(__dirname, "src"),
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// https://vite.dev/config/
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, __dirname, "VITE_");
+
+  return {
+    server: {
+      proxy: {
+        "/api/v1": {
+          target: env.VITE_PROXY_TARGET || "http://localhost:3000",
+          changeOrigin: true,
+        },
+      },
     },
-  },
-  server: {
-    port: 3000,
-    fs: {
-      strict: true,
+    plugins: [react(), tailwindcss(), viteSingleFile()],
+    resolve: {
+      alias: {
+        "@": path.resolve(__dirname, "src"),
+      },
     },
-    host: true,
-  },
+  };
 });

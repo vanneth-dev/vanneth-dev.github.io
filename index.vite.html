@@ -2,22 +2,26 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/assets/icon/sticker.webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vanneth Tak | Full-Stack Developer</title>
+    <title>Vanneth Tak — Full-Stack Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Vanneth Tak, Full-Stack Developer in Phnom Penh, Cambodia. Laravel, Node.js, TypeScript, React.js, Angular, cloud deployment."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Kantumruy+Pro:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html {
+        background: #090d0b;
+      }
+    </style>
   </head>
-  <body data-theme="light">
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <!-- make for redirect after reload ( github pages ) -->
-    <script>
-      const params = new URLSearchParams(window.location.search);
-      const redirect = params.get("redirect");
-
-      if (redirect && redirect.startsWith("/")) {
-        window.history.replaceState(null, "", redirect);
-      }
-    </script>
-    <!--  -->
   </body>
 </html>
