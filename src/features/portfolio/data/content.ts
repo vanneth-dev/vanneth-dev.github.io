@@ -241,6 +241,15 @@ export const projects: Project[] = [
   },
 ];
 
+const claudeCodeCertificate: Certificate = {
+  id: "claude-code",
+  title: "Claude Code",
+  issuer: "Master.dev",
+  description: "Course Completed: Claude Code",
+  url: "https://cdn.master.dev/ud/c/b0844d21b0/ONCeVpyzkJ/claude-code-masterdev.pdf",
+  image: "/images/certificates/claude-code.jpg",
+};
+
 export const certificates: Certificate[] = [
   {
     id: "js",
@@ -266,6 +275,7 @@ export const certificates: Certificate[] = [
     url: "https://www.coursera.org/account/accomplishments/verify/GR6CYPFDAUNY",
     image: "/images/certificates/version-control.jpg",
   },
+  claudeCodeCertificate,
 ];
 
 export const services: Service[] = [
@@ -449,18 +459,26 @@ const PORTFOLIO_CACHE_TIME_MS =
 
 type PortfolioApiResponse = { data: PortfolioContent };
 
-function resolveCertificateImage(cert: Certificate): string | undefined {
-  const image = cert.image?.trim();
-  if (image) return image;
-
-  const title = cert.title.trim().toLowerCase();
+function matchesCertificate(cert: Certificate, fallback: Certificate): boolean {
   const url = cert.url.trim();
-  return certificates.find(
-    (fallback) =>
-      fallback.id === cert.id ||
-      fallback.title.trim().toLowerCase() === title ||
-      (url !== "" && fallback.url === url),
-  )?.image;
+  return (
+    fallback.id === cert.id ||
+    fallback.title.trim().toLowerCase() === cert.title.trim().toLowerCase() ||
+    (url !== "" && fallback.url === url)
+  );
+}
+
+function resolveCertificates(remote: Certificate[]): Certificate[] {
+  if (!Array.isArray(remote) || !remote.length) return certificates;
+
+  const resolved = remote.map((cert) => ({
+    ...cert,
+    image: cert.image?.trim() ||
+      certificates.find((fallback) => matchesCertificate(cert, fallback))?.image,
+  }));
+  return remote.some((cert) => matchesCertificate(cert, claudeCodeCertificate))
+    ? resolved
+    : [...resolved, claudeCodeCertificate];
 }
 
 export async function fetchPortfolioContent(
@@ -483,13 +501,7 @@ export async function fetchPortfolioContent(
 
   return {
     ...content,
-    certificates:
-      Array.isArray(content.certificates) && content.certificates.length > 0
-        ? content.certificates.map((cert) => ({
-            ...cert,
-            image: resolveCertificateImage(cert),
-          }))
-        : certificates,
+    certificates: resolveCertificates(content.certificates),
   };
 }
 
